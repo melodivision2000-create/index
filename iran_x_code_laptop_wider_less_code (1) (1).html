@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ایران ایکس کد | IRAN X CODE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090b16;--panel:#14182a;--text:#f4f5ff;--muted:#a9aec5;--line:#ffffff18;--red:#ef3340;--gold:#ffc857}
+*{box-sizing:border-box} button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#090b16eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:20px;font-weight:900;background:linear-gradient(90deg,#ff315b,#a855f7,#16d9ed,#65e69a);color:transparent;background-clip:text}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button,.menuBtn{border:0;background:transparent;color:#d9def4;padding:9px 12px;border-radius:10px}
+nav button:hover,nav button.active{background:#ffffff13;color:white}
+.menuBtn{display:none}
+main{max-width:1200px;margin:auto;padding:24px 20px 70px}
+.page{display:none;animation:show .35s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:440px;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:45px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 15% 20%,#a855f733,transparent 30%),radial-gradient(circle at 85% 70%,#00d9ff22,transparent 35%),linear-gradient(135deg,#151a31,#101222)}
+.hero h1{font-size:clamp(34px,6vw,65px);line-height:1.35;margin:10px 0}
+.rgb{background:linear-gradient(90deg,#ff3b70,#b45bff,#22d3ee,#4ade80,#ffcc4d);background-size:300%;color:transparent;background-clip:text;animation:rainbow 7s linear infinite}
+@keyframes rainbow{to{background-position:300%}}
+.hero p{max-width:600px;color:var(--muted);line-height:2}
+.heroArt{font-size:clamp(80px,15vw,160px);filter:drop-shadow(0 0 35px #a855f755)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;color:white;background:linear-gradient(100deg,#e83d77,#7954ed,#16b8d5);box-shadow:0 8px 25px #7c3aed30}
+.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.btn.secondary{background:#ffffff12;border:1px solid var(--line);box-shadow:none}
+.sectionTitle{font-size:28px;margin:30px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#191e35,#111525);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .emoji{font-size:35px}
+.card h3{margin:12px 0 8px}
+.card p{color:var(--muted);line-height:1.9;margin:0}
+.tag{display:inline-block;color:#d8d5ff;background:#ffffff12;padding:5px 10px;border-radius:20px;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.form{max-width:650px;display:grid;gap:13px}
+.form input,.form textarea{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#0d1120;color:white;outline:none}
+.form input:focus,.form textarea:focus{border-color:#9b6bff}
+.form textarea{min-height:120px;resize:vertical}
+.note{color:var(--muted);font-size:13px;line-height:1.9}
+footer{text-align:center;border-top:1px solid var(--line);padding:30px 15px;color:var(--muted)}
+/* YALDA */
+#yalda{background:linear-gradient(180deg,#210609,#10090d 55%,#090b16);margin:-24px -20px -70px;padding:30px 20px 70px;border-radius:0 0 25px 25px}
+.yaldaWrap{max-width:1100px;margin:auto}
+.yaldaTop{text-align:center;padding:35px 10px 20px}
+.yaldaTop h1{font-size:clamp(35px,6vw,58px);color:#ff5260;margin:8px}
+.yaldaTop p{color:#e5bfc2;line-height:2}
+.yaldaCard{background:linear-gradient(145deg,#300c13,#190a10);border:1px solid #ff5b6638;border-radius:20px;padding:22px;margin:18px 0}
+.yaldaCard h2{color:#ff6871}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px}
+.timeBox{background:#390e17;border:1px solid #ff687144;border-radius:13px;padding:12px 18px;min-width:75px;text-align:center}
+.timeBox strong{display:block;font-size:25px;color:#ffd2a1}
+.timeBox small{color:#e7b6b9}
+.wheelArea{display:grid;grid-template-columns:minmax(260px,390px) 1fr;gap:25px;align-items:center}
+.wheelBox{position:relative;width:min(78vw,350px);aspect-ratio:1;margin:15px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:9px solid #f4c66b;box-shadow:0 0 0 5px #5c1720,0 0 35px #ff334455;position:relative;overflow:hidden;transition:transform 5s cubic-bezier(.12,.75,.12,1);background:conic-gradient(from -90deg,#a7192c 0deg 120deg,#5b111c 120deg 240deg,#d13b39 240deg 360deg)}
+.wheel:after{content:"";position:absolute;inset:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff1bf,#b77a28);border:5px solid #5b1720;z-index:2}
+.wheelLabel{position:absolute;left:50%;top:50%;width:100px;text-align:center;font-weight:900;color:#fff4d8;text-shadow:0 2px 5px #300;z-index:1}
+.wheelLabel.one{transform:translate(-50%,-50%) rotate(0deg) translateY(-100px)}
+.wheelLabel.two{transform:translate(-50%,-50%) rotate(120deg) translateY(-100px) rotate(-120deg)}
+.wheelLabel.three{transform:translate(-50%,-50%) rotate(240deg) translateY(-100px) rotate(-240deg)}
+.pointer{position:absolute;z-index:4;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:36px solid #ffe3a0;filter:drop-shadow(0 3px 4px #000)}
+.result{background:#3b1119;border:1px solid #ffb0a044;padding:16px;border-radius:13px;margin-top:15px;line-height:1.9;min-height:65px}
+.yaldaBtn{background:linear-gradient(100deg,#e52c43,#8f1428);border:1px solid #ff9a8b;color:white;padding:13px 25px;border-radius:12px;font-weight:800}
+.yaldaBtn:disabled{opacity:.5;cursor:not-allowed}
+.poem{white-space:pre-line;text-align:center;font-size:18px;line-height:2.2;color:#ffe4c5;padding:12px}
+.meaning{line-height:2.1;color:#f0d4d1}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gallery div{min-height:125px;border-radius:15px;background:linear-gradient(135deg,#55111c,#a51e32);display:grid;place-items:center;font-size:50px;border:1px solid #ff777733}
+details{border-bottom:1px solid #ffffff20;padding:13px 0}
+summary{cursor:pointer;color:#ffe0dc;font-weight:700}
+details p{color:#e7c7c7;line-height:2}
+@media(max-width:750px){
+ .nav{flex-wrap:wrap}.menuBtn{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav button{text-align:right}
+ .hero{padding:27px;flex-direction:column;text-align:center}.hero p{margin:auto}
+ .wheelArea{grid-template-columns:1fr}
+}
+
+/* IRAN X CODE — visual refresh inspired by clear service-led layouts */
+:root{
+ --bg:#070914;--panel:#10172b;--text:#f5f7ff;--muted:#aab4cf;
+ --line:#ffffff20;--red:#ef3340;--gold:#ffc857;
+ --cyan:#32d9f4;--violet:#a879ff;--lime:#72efb2;
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 8%,#7c3aed20,transparent 28%),
+  radial-gradient(ellipse at 92% 24%,#00c8e51a,transparent 25%),
+  radial-gradient(ellipse at 55% 95%,#f43f5e12,transparent 30%),var(--bg);
+ background-attachment:fixed;
+}
+header{background:rgba(7,9,20,.84);border-bottom:1px solid #9a8cff28;box-shadow:0 12px 40px #0003}
+.nav{min-height:76px}
+.logo{letter-spacing:.7px;font-size:21px;text-shadow:0 0 24px #a855f755}
+nav button{font-weight:700;transition:.22s ease;border:1px solid transparent}
+nav button:hover,nav button.active{background:linear-gradient(120deg,#a855f725,#22d3ee18);border-color:#a78bfa55;box-shadow:0 5px 20px #7c3aed20}
+main{padding-top:32px}
+.page{min-height:55vh}
+.hero{
+ position:relative;overflow:hidden;isolation:isolate;min-height:460px;
+ border:1px solid #a78bfa45;
+ background:
+  radial-gradient(circle at 12% 10%,#a855f744,transparent 34%),
+  radial-gradient(circle at 85% 85%,#06b6d433,transparent 34%),
+  linear-gradient(125deg,#151b35f5,#0d1427f5 65%,#111329f5);
+ box-shadow:0 25px 80px #0005,inset 0 1px #ffffff18;
+}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(#9da9ff16 1px,transparent 1px),linear-gradient(90deg,#9da9ff16 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,black,transparent 85%)}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #22d3ee35;border-radius:50%;left:-100px;bottom:-170px;box-shadow:0 0 0 25px #22d3ee08,0 0 0 55px #a855f70a;z-index:-1}
+.hero h1{letter-spacing:-1.4px}
+.hero p{font-size:16px;max-width:620px}
+.heroArt{filter:drop-shadow(0 0 28px #8b5cf688);animation:floatCode 5s ease-in-out infinite}
+@keyframes floatCode{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sectionTitle{font-size:clamp(23px,3vw,31px);letter-spacing:-.5px}
+.sectionTitle:after{content:"";display:block;width:70px;height:4px;border-radius:8px;margin-top:12px;background:linear-gradient(90deg,#ff4b91,#a855f7,#22d3ee)}
+.grid{gap:18px}
+.card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#171e36ed,#101629ed);
+ border:1px solid #aab6ff25;border-radius:21px;
+ box-shadow:0 12px 35px #0002;
+ transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#ff4b91,#a855f7,#22d3ee,#72efb2);opacity:.8}
+.card:hover{transform:translateY(-6px);border-color:#9c8cff77;box-shadow:0 20px 45px #0005,0 0 25px #8b5cf71a}
+.card .emoji{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,#a855f72b,#22d3ee20);border:1px solid #a78bfa35;filter:drop-shadow(0 5px 12px #7c3aed25)}
+.card h3{font-size:19px}
+.card p{font-size:14px}
+.tag{border:1px solid #a78bfa40;background:#a855f71a;color:#e5ddff;font-weight:700}
+.btn{background:linear-gradient(100deg,#ec4899,#8b5cf6 55%,#06b6d4);box-shadow:0 10px 28px #8b5cf638;transition:.2s}
+.btn.secondary{background:#ffffff0b;border:1px solid #b8c5ff45}
+.btn:hover{box-shadow:0 13px 34px #8b5cf655;transform:translateY(-3px)}
+.form{gap:10px}
+.form label{font-size:14px;font-weight:800;color:#dfe4ff;margin-top:5px}
+.form input,.form textarea{background:#0b1020;border:1px solid #9ba9d52d;transition:.2s}
+.form input:focus,.form textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 3px #22d3ee18}
+.note{font-size:13px}
+footer{margin-top:20px;background:linear-gradient(180deg,#0b1020,#070914);border-top:1px solid #9a8cff28}
+footer .logo{display:inline-block}
+.process{margin-top:34px}
+.processGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.processStep{padding:19px;border-radius:18px;background:#11182b;border:1px solid #ffffff18;position:relative}
+.processStep b{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,#a855f7,#06b6d4);margin-bottom:12px}
+.processStep h3{font-size:16px;margin:6px 0}
+.processStep p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.codePanel{width:min(100%,390px);margin:auto;text-align:left;direction:ltr;border:1px solid #8b9cff55;border-radius:20px;background:#080d1bdb;box-shadow:0 25px 65px #0008,0 0 35px #8b5cf733;overflow:hidden;font:13px/1.9 Consolas,monospace}
+.codeHead{padding:11px 15px;border-bottom:1px solid #ffffff18;color:#b9c3e6;display:flex;gap:7px;align-items:center}
+.codeDot{width:9px;height:9px;border-radius:50%;background:#fb7185}
+.codeBody{padding:18px;color:#b9c9e8}
+.codeBody .pink{color:#f0abfc}.codeBody .blue{color:#67e8f9}.codeBody .green{color:#86efac}
+.contactHint{border:1px solid #22d3ee35;background:linear-gradient(110deg,#22d3ee12,#a855f714);border-radius:16px;padding:17px;line-height:1.9;color:#dce7ff}
+@media(max-width:850px){.processGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){
+ .nav{min-height:65px}.nav .logo{font-size:18px}
+ nav{background:#0b1020;border:1px solid #ffffff18;border-radius:15px;padding:8px}
+ nav button{padding:12px}
+ main{padding:17px 14px 55px}
+ .hero{min-height:unset;padding:28px 20px;border-radius:22px}
+ .heroArt{width:100%}
+ .processGrid{grid-template-columns:1fr 1fr}
+ .card{padding:19px}
+}
+@media(max-width:430px){.processGrid{grid-template-columns:1fr}.actions{justify-content:center}.actions .btn{width:100%}}
+
+
+/* Animated laptop — home page only */
+.heroArt{flex:0 1 540px;min-width:0;width:100%;}
+.laptop-stage{
+ width:min(100%,540px);height:345px;position:relative;margin:0 auto;
+ display:flex;align-items:flex-end;justify-content:center;perspective:1100px;
+}
+.laptop-lid{
+ position:absolute;z-index:3;bottom:99px;left:50%;width:min(82%,430px);height:220px;
+ transform:translateX(-50%) rotateX(-88deg);transform-origin:50% 100%;
+ transform-style:preserve-3d;animation:openLaptop 13s cubic-bezier(.45,.05,.22,1) infinite;
+}
+@keyframes openLaptop{
+ 0%,8%{transform:translateX(-50%) rotateX(-88deg)}
+ 22%,72%{transform:translateX(-50%) rotateX(0deg)}
+ 88%,100%{transform:translateX(-50%) rotateX(-88deg)}
+}
+.laptop-screen{
+ position:absolute;inset:0;border:8px solid #29334b;border-bottom-width:11px;
+ border-radius:17px 17px 8px 8px;overflow:hidden;
+ background:linear-gradient(145deg,#091326,#0b1021 72%,#15102b);
+ box-shadow:inset 0 0 0 1px #91a8ff35,0 0 30px #24d6fa33;
+}
+.laptop-screen:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,#ffffff10,transparent 28%,transparent 72%,#a855f711);
+}
+.screen-top{
+ height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;
+ color:#aab8d6;background:#131d32;border-bottom:1px solid #ffffff15;
+ font:10px Consolas,monospace;direction:ltr;
+}
+.screen-dot{width:7px;height:7px;border-radius:50%;background:#fb7185}
+.screen-dot.yellow{background:#fbbf24}.screen-dot.green{background:#4ade80}
+.screen-file{margin-left:8px;color:#c5d2f3}
+.screen-live{margin-left:auto;color:#6ee7b7;font-size:9px}
+.screen-editor{
+ display:flex;gap:10px;padding:15px 12px 8px;direction:ltr;text-align:left;
+ color:#d5e4ff;font:clamp(9px,1.3vw,12px)/1.85 Consolas,monospace;white-space:pre;
+}
+.screen-gutter{color:#64748b;text-align:right;user-select:none;line-height:1.85}
+.screen-editor pre{margin:0;min-height:88px;white-space:pre-wrap;overflow-wrap:anywhere}
+.typing-cursor{
+ display:inline-block;width:6px;height:13px;margin:2px 0 0 -7px;vertical-align:middle;
+ background:#67e8f9;box-shadow:0 0 10px #22d3ee;animation:cursorBlink .8s steps(2) infinite;
+}
+@keyframes cursorBlink{50%{opacity:0}}
+.screen-status{
+ position:absolute;bottom:0;left:0;right:0;height:23px;padding:0 11px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-top:1px solid #ffffff12;background:#111a2d;color:#8da3c9;
+ font:9px Consolas,monospace;direction:ltr;
+}
+.screen-status span:first-child{color:#6ee7b7}
+.laptop-base{
+ position:absolute;z-index:4;bottom:48px;left:50%;width:min(98%,520px);height:57px;
+ transform:translateX(-50%);border-radius:8px 8px 22px 22px;
+ background:linear-gradient(180deg,#aebbd0 0%,#65738e 16%,#303d59 52%,#19233a 100%);
+ clip-path:polygon(8% 0,92% 0,100% 80%,96% 100%,4% 100%,0 80%);
+ box-shadow:0 13px 20px #0007,inset 0 2px 3px #ffffff9c;
+}
+.laptop-keyboard{
+ position:absolute;top:7px;left:17%;width:66%;height:25px;border-radius:3px;
+ background:repeating-linear-gradient(90deg,#172139 0 8px,#63718b 8px 10px),
+ repeating-linear-gradient(0deg,transparent 0 5px,#9eacc2 5px 6px);
+ opacity:.9;
+}
+.laptop-trackpad{
+ position:absolute;bottom:5px;left:41%;width:18%;height:13px;border-radius:3px;
+ border:1px solid #b9c5d9a8;background:#52617c;
+}
+.laptop-notch{
+ position:absolute;bottom:3px;left:48%;width:4%;height:3px;border-radius:0 0 5px 5px;background:#dce7f7;
+}
+.laptop-glow{
+ position:absolute;z-index:1;bottom:49px;left:17%;width:66%;height:23px;border-radius:50%;
+ background:#22d3ee55;filter:blur(24px);animation:glowLaptop 13s ease-in-out infinite;
+}
+@keyframes glowLaptop{
+ 0%,8%,88%,100%{opacity:0;transform:scaleX(.5)}
+ 22%,72%{opacity:.9;transform:scaleX(1)}
+}
+.laptop-caption{
+ display:flex;justify-content:center;align-items:center;gap:8px;margin-top:-3px;
+ color:#b9c9e8;font-size:12px;letter-spacing:.1px;
+}
+.caption-pulse{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:cursorBlink 1.2s infinite}
+@media(max-width:750px){
+ .heroArt{flex:1 1 100%;width:100%}
+ .laptop-stage{height:300px;width:min(100%,470px)}
+ .laptop-lid{height:190px;width:min(82%,390px);bottom:86px}
+ .laptop-base{bottom:43px;width:min(98%,450px)}
+ .screen-editor{padding:10px;font-size:10px}
+ .laptop-caption{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .laptop-lid,.laptop-glow,.typing-cursor,.caption-pulse{animation:none}
+ .laptop-lid{transform:translateX(-50%) rotateX(0deg)}
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo">IRAN X CODE</div>
+  <button class="menuBtn" onclick="toggleMenu()">☰ منو</button>
+  <nav id="nav">
+   <button class="active" onclick="showPage('home',this)">خانه</button>
+   <button onclick="showPage('services',this)">خدمات</button>
+   <button onclick="showPage('order',this)">سفارش اپلیکیشن</button>
+   <button onclick="showPage('comments',this)">نظرات کاربران</button>
+   <button onclick="showPage('about',this)">درباره ما</button>
+   <button onclick="showPage('contact',this)">ارتباط با ما</button>
+   <button onclick="showPage('yalda',this)">🍉 یلدای کدها</button>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div>
+   <span class="tag">خلاقیت • برنامه‌نویسی • فناوری</span>
+   <h1>به دنیای <span class="rgb">ایران ایکس کد</span> خوش آمدید</h1>
+   <p>اینجا ایده‌ها به پروژه‌های دیجیتال تبدیل می‌شوند. با ایران ایکس کد، مسیر ساخت اپلیکیشن و توسعه نرم‌افزار را آغاز کنید.</p>
+   <div class="actions">
+    <button class="btn" onclick="showPage('services')">مشاهده خدمات</button>
+    <button class="btn secondary" onclick="showPage('order')">ثبت درخواست</button>
+   </div>
+  </div>
+  <div class="heroArt">
+   <div class="laptop-stage" role="img" aria-label="لپ‌تاپی که باز و بسته می‌شود و کد روی نمایشگر آن تایپ می‌شود">
+    <div class="laptop-lid">
+     <div class="laptop-screen">
+      <div class="screen-top">
+       <span class="screen-dot"></span><span class="screen-dot yellow"></span><span class="screen-dot green"></span>
+       <span class="screen-file">iran-x-code.js</span><span class="screen-live">● LIVE</span>
+      </div>
+      <div class="screen-editor">
+       <div class="screen-gutter">01<br>02<br>03<br>04<br>05<br>06</div>
+       <pre id="homeCodeTyping"></pre><span class="typing-cursor"></span>
+      </div>
+      <div class="screen-status"><span>● Connected</span><span>HTML · CSS · JS</span></div>
+     </div>
+    </div>
+    <div class="laptop-base">
+     <div class="laptop-keyboard"></div>
+     <div class="laptop-trackpad"></div>
+     <div class="laptop-notch"></div>
+    </div>
+    <div class="laptop-glow"></div>
+   </div>
+   <div class="laptop-caption"><span class="caption-pulse"></span> ایده‌ها در حال تبدیل‌شدن به کد هستند</div>
+  </div>
+ </div>
+ <h2 class="sectionTitle">ایده‌های بزرگ، شروع‌های هوشمندانه</h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">🚀</div><h3>توسعه خلاقانه</h3><p>تبدیل ایده‌ها به تجربه‌های دیجیتال کاربردی و جذاب.</p></div>
+  <div class="card"><div class="emoji">📱</div><h3>ساخت اپلیکیشن</h3><p>طراحی و پیاده‌سازی اپلیکیشن متناسب با نیاز پروژه.</p></div>
+  <div class="card"><div class="emoji">⚙️</div><h3>راهکارهای نرم‌افزاری</h3><p>ارائه راهکارهای برنامه‌نویسی و ابزارهای هوشمند.</p></div>
+ </div>
+ <div class="process">
+  <h2 class="sectionTitle">از ایده تا اجرا، قدم‌به‌قدم</h2>
+  <div class="processGrid">
+   <div class="processStep"><b>۱</b><h3>شنیدن ایده</h3><p>نیاز و هدف پروژه را دقیق مشخص می‌کنیم.</p></div>
+   <div class="processStep"><b>۲</b><h3>برنامه‌ریزی</h3><p>امکانات و مسیر پیاده‌سازی را روشن می‌کنیم.</p></div>
+   <div class="processStep"><b>۳</b><h3>ساخت و توسعه</h3><p>راهکار نرم‌افزاری را مرحله‌به‌مرحله توسعه می‌دهیم.</p></div>
+   <div class="processStep"><b>۴</b><h3>بازبینی</h3><p>نتیجه را بررسی می‌کنیم و ایرادهای قابل مشاهده را اصلاح می‌کنیم.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="services" class="page">
+ <h1 class="rgb">خدمات ایران ایکس کد</h1>
+ <p class="note">تمرکز ما بر برنامه‌نویسی و توسعه محصولات دیجیتال است.</p><div class="contactHint">هر پروژه از شناخت نیاز شروع می‌شود؛ سپس امکانات، مسیر اجرا و جزئیات فنی آن مشخص می‌شوند.</div>
+ <div class="grid">
+  <div class="card"><div class="emoji">📲</div><h3>ساخت اپلیکیشن</h3><p>توسعه اپلیکیشن‌های اندرویدی متناسب با ایده و نیاز سفارش‌دهنده.</p></div>
+  <div class="card"><div class="emoji">🧠</div><h3>پروژه‌های هوشمند</h3><p>پیاده‌سازی ایده‌های مبتنی بر منطق و قابلیت‌های هوشمند.</p></div>
+  <div class="card"><div class="emoji">💻</div><h3>برنامه‌نویسی سفارشی</h3><p>ساخت ابزارها و نرم‌افزارهای اختصاصی برای پروژه‌های مختلف.</p></div>
+  <div class="card"><div class="emoji">🛠️</div><h3>توسعه و بهبود نرم‌افزار</h3><p>افزودن امکانات، رفع اشکال و بهبود عملکرد نرم‌افزارها.</p></div>
+ </div>
+</section>
+
+<section id="order" class="page">
+ <h1 class="rgb">سفارش ساخت اپلیکیشن</h1>
+ <p class="note">اطلاعات پروژه را وارد کنید تا درخواست شما آماده بررسی شود. فیلدهای ستاره‌دار الزامی‌اند.</p>
+ <form class="form" onsubmit="submitOrder(event)">
+  <label>نام و نام خانوادگی *</label><input required placeholder="نام شما">
+  <label>شماره تماس معتبر *</label><input required type="tel" placeholder="شماره تماس">
+  <label>نام اپلیکیشن *</label><input required placeholder="نام پیشنهادی اپ">
+  <label>توضیحات پروژه *</label><textarea required placeholder="ایده و امکانات موردنظر را توضیح دهید"></textarea>
+  <label>امکانات دلخواه</label><textarea placeholder="امکانات دیگری که مدنظر دارید..."></textarea>
+  <button class="btn">ثبت درخواست</button>
+  <p class="note">این فرم در نسخه نمایشی اطلاعات را به سرور ارسال نمی‌کند. برای دریافت واقعی سفارش، باید به سامانه پشتیبانی متصل شود.</p>
+ </form>
+ <div id="orderMsg" class="result" style="display:none"></div>
+</section>
+
+<section id="comments" class="page">
+ <h1 class="rgb">نظرات کاربران</h1>
+ <div class="card">
+  <div class="emoji">💬</div>
+  <h3>صدای شما برای ما ارزشمند است</h3>
+  <p>هنوز نظری ثبت نشده است. در این بخش فقط دیدگاه‌های واقعی کاربران منتشر می‌شود.</p>
+  <div class="actions"><button class="btn" onclick="showPage('contact')">ارسال دیدگاه از طریق ارتباط با ما</button></div>
+ </div>
+</section>
+
+<section id="about" class="page">
+ <h1 class="rgb">درباره ایران ایکس کد</h1>
+ <div class="hero">
+  <div><span class="tag">IRAN X CODE</span><h2>از یک ایده تا یک محصول دیجیتال</h2>
+   <p>ایران ایکس کد با هدف فعالیت در حوزه برنامه‌نویسی، ساخت اپلیکیشن و توسعه نرم‌افزار شکل گرفته است. هدف این مجموعه، تبدیل ایده‌های خلاقانه به ابزارهای کاربردی و قابل استفاده است.</p>
+  </div><div class="heroArt">🌐</div>
+ </div>
+ <div class="contactHint" style="margin-top:18px">رویکرد ایران ایکس کد: ارتباط شفاف، تعریف دقیق نیاز پروژه و حرکت مرحله‌ای از ایده تا محصول نرم‌افزاری.</div><div class="grid" style="margin-top:18px">
+  <div class="card"><h3>🎯 مأموریت</h3><p>گسترش خلاقیت و کمک به تبدیل ایده‌ها به پروژه‌های نرم‌افزاری.</p></div>
+  <div class="card"><h3>💡 چشم‌انداز</h3><p>ساخت محصولات دیجیتال باکیفیت و ارائه تجربه‌ای ساده و کاربردی.</p></div>
+  <div class="card"><h3>👨‍💻 بنیان‌گذار</h3><p>علیسان فرامرزیانی</p></div>
+ </div>
+</section>
+
+<section id="contact" class="page">
+ <h1 class="rgb">ارتباط با ما</h1>
+ <div class="grid">
+  <div class="card"><div class="emoji">📨</div><h3>ارسال پیام</h3><p>برای ارتباط و پیگیری درخواست‌ها از فرم استفاده کنید.</p></div>
+  <div class="card"><div class="emoji">🤝</div><h3>همکاری</h3><p>برای پیشنهاد همکاری یا مطرح‌کردن ایده خود پیام بفرستید.</p></div>
+ </div>
+ <form class="form" style="margin-top:22px" onsubmit="submitContact(event)">
+  <input required placeholder="نام شما">
+  <input required type="email" placeholder="ایمیل">
+  <textarea required placeholder="پیام شما"></textarea>
+  <button class="btn">ثبت پیام</button>
+ </form>
+ <div id="contactMsg" class="result" style="display:none"></div>
+ <p class="note">فرم در این نسخه نمایشی است و برای ارسال واقعی باید به سامانه دریافت پیام متصل شود.</p>
+</section>
+
+<section id="yalda" class="page">
+ <div class="yaldaWrap">
+  <div class="yaldaTop">
+   <div style="font-size:55px">🍉 ❤️ 🍇</div>
+   <h1>یلدای کدها</h1>
+   <p>جشن رنگ، قصه و برنامه‌نویسی در بلندترین شب سال</p>
+   <span class="tag" style="background:#5b1720;color:#ffe0bd">ویژه جشنواره ایران ایکس کد</span>
+   <div id="countdown" class="countdown"></div>
+  </div>
+  <div class="yaldaCard">
+   <h2>🎡 گردونه شانس یلدایی</h2>
+   <p class="meaning">گردونه را بچرخان و یکی از سه نتیجه را ببین. نتیجه به‌صورت تصادفی انتخاب می‌شود.</p>
+   <div class="wheelArea">
+    <div>
+     <div class="wheelBox">
+      <div class="pointer"></div>
+      <div class="wheel" id="wheel">
+       <div class="wheelLabel one">فال حافظ</div>
+       <div class="wheelLabel two">پوچ</div>
+       <div class="wheelLabel three">۴۰٪ تخفیف</div>
+      </div>
+     </div>
+     <div style="text-align:center"><button class="yaldaBtn" id="spinBtn" onclick="spinWheel()">چرخاندن گردونه</button></div>
+    </div>
+    <div>
+     <h3 style="color:#ffd0a1">جوایز گردونه</h3>
+     <p class="meaning">📜 فال حافظ همراه با معنی و تعبیر</p>
+     <p class="meaning">🎁 پوچ؛ این بار جایزه‌ای نصیب شما نشده است.</p>
+     <p class="meaning">🎉 ۴۰ درصد تخفیف ساخت اپلیکیشن</p>
+     <div class="result" id="wheelResult">نتیجه گردونه پس از چرخش اینجا نمایش داده می‌شود.</div>
+    </div>
+   </div>
+  </div>
+
+  <div class="yaldaCard" id="hafez">
+   <h2>📜 فال حافظ تصادفی</h2>
+   <p class="meaning">برای دریافت یک فال تصادفی، دکمه زیر را انتخاب کنید.</p>
+   <button class="yaldaBtn" onclick="getHafez()">گرفتن فال حافظ</button>
+   <div id="hafezResult" style="display:none;margin-top:18px">
+    <div class="poem" id="poem"></div>
+    <h3 style="color:#ffd0a1">معنی و تعبیر فال</h3>
+    <p class="meaning" id="meaning"></p>
+   </div>
+  </div>
+
+  <div class="yaldaCard">
+   <h2>🍉 گالری یلدایی</h2>
+   <div class="gallery">
+    <div>🍉</div><div>🍇</div><div>❤️</div><div>🕯️</div><div>📜</div><div>🍇</div>
+   </div>
+  </div>
+
+  <div class="yaldaCard">
+   <h2>🌙 داستان شب یلدا</h2>
+   <p class="meaning">شب یلدا یادآور کنار هم بودن، امید و روشنایی است؛ شبی که خانواده‌ها با قصه، شعر حافظ و خوراکی‌های رنگارنگ، بلندترین شب سال را جشن می‌گیرند. در یلدای کدها نیز فناوری و ادبیات فارسی در کنار هم قرار گرفته‌اند.</p>
+  </div>
+
+  <div class="yaldaCard">
+   <h2>🎁 کد تخفیف</h2>
+   <p class="meaning">کد معرفی‌شده برای جایزه ۴۰ درصد تخفیف ساخت اپلیکیشن:</p>
+   <div class="result" style="text-align:center;font-size:24px;color:#ffd08c;direction:ltr">yalda_co434</div>
+   <button class="yaldaBtn" onclick="copyDiscount()">کپی کد تخفیف</button>
+   <p class="note">استفاده از تخفیف منوط به تأیید برگزارکننده و شرایط سفارش است.</p>
+  </div>
+
+  <div class="yaldaCard">
+   <h2>📢 اطلاعیه‌ها</h2>
+   <p class="meaning">به صفحه یلدای کدها خوش آمدید! اطلاعیه‌های جشنواره در همین قسمت منتشر خواهند شد.</p>
+  </div>
+
+  <div class="yaldaCard">
+   <h2>📌 قوانین گردونه</h2>
+   <ul class="meaning">
+    <li>نتیجه گردونه به‌صورت تصادفی انتخاب می‌شود.</li>
+    <li>فال حافظ جنبه فرهنگی و سرگرمی دارد و پیش‌بینی قطعی آینده نیست.</li>
+    <li>جایزه تخفیف باید توسط برگزارکننده تأیید شود.</li>
+    <li>برای استفاده از گردونه نیازی به ثبت‌نام یا واردکردن اطلاعات شخصی نیست.</li>
+   </ul>
+  </div>
+
+  <div class="yaldaCard">
+   <h2>❓ پرسش‌های متداول</h2>
+   <details><summary>آیا فال حافظ تصادفی است؟</summary><p>بله؛ هر بار یکی از فال‌های موجود به‌صورت تصادفی انتخاب می‌شود.</p></details>
+   <details><summary>آیا نتیجه گردونه قطعی است؟</summary><p>نتیجه گردونه نمایشی است و جایزه تخفیف برای استفاده واقعی نیاز به تأیید برگزارکننده دارد.</p></details>
+   <details><summary>آیا برای شرکت باید ثبت‌نام کنم؟</summary><p>خیر؛ در این نسخه نیازی به ثبت‌نام نیست.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="logo">IRAN X CODE</div>
+ <p>ساخته‌شده با خلاقیت و فناوری</p>
+ <p>بنیان‌گذار: علیسان فرامرزیانی</p>
+ <small>© تمامی حقوق این وب‌سایت محفوظ است.</small>
+</footer>
+
+<script>
+function showPage(id,btn,updateHistory=true){
+ const target=document.getElementById(id);
+ if(!target || !target.classList.contains('page')) return false;
+
+ document.querySelectorAll('main .page').forEach(page=>{
+  page.classList.toggle('active',page.id===id);
+ });
+
+ document.querySelectorAll('#nav button').forEach(button=>{
+  button.classList.toggle('active',button.getAttribute('onclick')?.includes("'"+id+"'")===true);
+ });
+
+ if(btn && btn.closest('#nav')){
+  document.querySelectorAll('#nav button').forEach(button=>button.classList.remove('active'));
+  btn.classList.add('active');
+ }
+
+ const nav=document.getElementById('nav');
+ if(nav) nav.classList.remove('open');
+
+ if(updateHistory){
+  const nextHash='#'+id;
+  if(location.hash!==nextHash) history.pushState({page:id},'',nextHash);
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+ return true;
+}
+
+window.addEventListener('popstate',()=>{
+ const id=location.hash.slice(1);
+ showPage(document.getElementById(id)?.classList.contains('page')?id:'home',null,false);
+});
+
+window.addEventListener('DOMContentLoaded',()=>{
+ const id=location.hash.slice(1);
+ if(id && document.getElementById(id)?.classList.contains('page')){
+  showPage(id,null,false);
+ }else{
+  showPage('home',null,false);
+ }
+});
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function submitOrder(e){
+ e.preventDefault();
+ const m=document.getElementById('orderMsg');m.style.display='block';
+ m.textContent='درخواست شما در این نسخه نمایشی ثبت واقعی نمی‌شود؛ برای دریافت سفارش باید فرم به سامانه پشتیبانی متصل شود.';
+}
+function submitContact(e){
+ e.preventDefault();
+ const m=document.getElementById('contactMsg');m.style.display='block';
+ m.textContent='پیام شما در نسخه نمایشی ارسال نشده است. برای ارسال واقعی، اتصال به سامانه پیام لازم است.';
+}
+
+/* چرخش دقیق گردونه: مرکز هر قطاع زیر نشانگر بالایی قرار می‌گیرد */
+let currentRotation=0,spinning=false;
+const prizes=['فال حافظ','پوچ','۴۰ درصد تخفیف ساخت اپلیکیشن'];
+function spinWheel(){
+ if(spinning)return;
+ spinning=true;
+ const btn=document.getElementById('spinBtn');
+ btn.disabled=true;
+ document.getElementById('wheelResult').textContent='گردونه در حال چرخش است...';
+ const index=Math.floor(Math.random()*3);
+ const center=(index*120)+60;
+ const currentMod=((currentRotation%360)+360)%360;
+ const delta=(360-center-currentMod+360)%360;
+ currentRotation+=6*360+delta;
+ document.getElementById('wheel').style.transform=`rotate(${currentRotation}deg)`;
+ setTimeout(()=>{
+  const result=document.getElementById('wheelResult');
+  if(index===0){
+   result.innerHTML=`📜 نتیجه: فال حافظ! <button class="yaldaBtn" onclick="getHafez();document.getElementById('hafez').scrollIntoView({behavior:'smooth'})">مشاهده فال</button>`;
+  }else if(index===1){
+   result.textContent='🎁 نتیجه: پوچ! این بار جایزه‌ای نصیب شما نشد. دوباره شانس خود را امتحان کنید.';
+  }else{
+   result.innerHTML='🎉 نتیجه: ۴۰ درصد تخفیف ساخت اپلیکیشن!<br><b style="direction:ltr;display:inline-block">yalda_co434</b> <button class="yaldaBtn" onclick="copyDiscount()">کپی کد</button>';
+  }
+  spinning=false;btn.disabled=false;
+ },5100);
+}
+
+/* نمونه فال‌های تصادفی؛ می‌توان غزل‌های بیشتر را از دیوان حافظ اضافه کرد */
+const hafez=[
+ {poem:'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور\nای دل غمدیده حالت به شود دل بد مکن\nوین سر شوریده بازآید به سامان غم مخور',
+ meaning:'این فال پیام امید و صبر دارد. اگر در کاری با دشواری روبه‌رو هستی، ناامید نشو و با آرامش و تلاش ادامه بده. شرایط سخت می‌تواند تغییر کند و روزهای بهتری از راه برسند. در تصمیم‌ها عجله نکن و امیدت را حفظ کن.'},
+ {poem:'دوش وقت سحر از غصه نجاتم دادند\nو اندر آن ظلمت شب آب حیاتم دادند\nبیخود از شعشعه پرتو ذاتم کردند\nباده از جام تجلی صفاتم دادند',
+ meaning:'مفهوم این فال رهایی از نگرانی و پیدا شدن راهی تازه است. شاید برای حل یک مسئله به زمان و نگاه متفاوت نیاز داشته باشی. از تجربه‌ها درس بگیر و برای رسیدن به هدف، قدم‌های سنجیده بردار.'},
+ {poem:'رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند\nمن ار چه در نظر یار خاکسار شدم\nرقیب نیز چنین محترم نخواهد ماند',
+ meaning:'این فال یادآوری می‌کند که هیچ وضعیت دشواری همیشگی نیست. با صبر، تلاش و حفظ آرامش می‌توان از مشکلات عبور کرد. به جای نگرانی بیش از اندازه، روی کارهایی تمرکز کن که در اختیار تو هستند.'},
+ {poem:'بر سر آنم که گر ز دست برآید\nدست به کاری زنم که غصه سرآید\nخلوت دل نیست جای صحبت اضداد\nدیو چو بیرون رود فرشته درآید',
+ meaning:'پیام این فال تصمیم‌گیری و کنار گذاشتن آشفتگی است. برای رسیدن به خواسته‌ات باید هدف را روشن کنی و با برنامه پیش بروی. حاشیه‌ها را کمتر کن و انرژی خود را صرف کارهای مفید و سازنده کن.'}
+];
+let lastHafez=-1;
+function getHafez(){
+ let i;
+ do{i=Math.floor(Math.random()*hafez.length)}while(i===lastHafez&&hafez.length>1);
+ lastHafez=i;
+ document.getElementById('poem').textContent=hafez[i].poem;
+ document.getElementById('meaning').textContent=hafez[i].meaning;
+ document.getElementById('hafezResult').style.display='block';
+}
+function copyDiscount(){
+ const code='yalda_co434';
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(code).then(()=>alert('کد تخفیف کپی شد.'));
+ }else{
+  const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('کد تخفیف کپی شد.');
+ }
+}
+function countdown(){
+ const end=new Date('2027-01-20T23:59:59+03:30').getTime();
+ const now=Date.now(),d=end-now;
+ const el=document.getElementById('countdown');
+ if(d<=0){el.textContent='جشنواره به پایان رسیده است.';return}
+ const vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];
+ el.innerHTML=vals.map((v,i)=>`<div class="timeBox"><strong>${v}</strong><small>${['روز','ساعت','دقیقه','ثانیه'][i]}</small></div>`).join('');
+}
+countdown();setInterval(countdown,1000);
+
+/* Home hero code typing animation */
+(function(){
+ const codeEl=document.getElementById('homeCodeTyping');
+ if(!codeEl)return;
+ const snippets=[
+  'const idea = "خلاقیت";\\nreturn "IRAN X CODE";',
+  'function buildFuture() {\\n  return "کدنویسی";\\n}',
+  'const project = "اپلیکیشن";\\n// در حال ساخت...'
+ ];
+ let snippetIndex=0,charIndex=0,removing=false;
+ function typeNext(){
+  if(!document.body.contains(codeEl))return;
+  const text=snippets[snippetIndex];
+  if(!removing){
+   charIndex++;
+   codeEl.textContent=text.slice(0,charIndex);
+   if(charIndex>=text.length){
+    removing=true;
+    setTimeout(typeNext,1900);
+    return;
+   }
+   setTimeout(typeNext,48);
+  }else{
+   charIndex=Math.max(0,charIndex-2);
+   codeEl.textContent=text.slice(0,charIndex);
+   if(charIndex<=0){
+    removing=false;
+    snippetIndex=(snippetIndex+1)%snippets.length;
+    setTimeout(typeNext,350);
+    return;
+   }
+   setTimeout(typeNext,20);
+  }
+ }
+ setTimeout(typeNext,2100);
+})();
+
+</script>
+</body>
+</html>
